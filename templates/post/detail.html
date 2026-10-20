@@ -1,0 +1,40 @@
+{% extends 'index.html' %}
+{% block content %}
+<h1>
+    {{ post.title }}
+</h1>
+
+<img src="/media/{{ post.photo }}" alt="">
+
+<p>
+    {{ post.content }}
+</p>
+<p>
+    {{ post.created_at }}
+</p>
+
+{% if has_change_permission %}
+    <a href="/post/{{ post.id }}/update/">Update</a>
+{% endif %}
+
+<h2>Comments</h2>
+{% for comment in post.comments.all %}
+    <p>{{ comment.text }}</p>
+    <p>{{ comment.user.username }}</p>
+    {{ comment.created_at }}
+{% endfor %}
+
+{% if user.is_authenticated %}
+    <form action="/post/{{ post.id }}/comment/" method="post">
+        {% csrf_token %}
+        {{ comment_form.as_p }}
+        <input type="submit" value="Create">
+    </form>
+{% endif %}
+
+<h2>Hashtags</h2>
+{% for hashtag in post.hashtags.all %}
+    <p>#{{ hashtag.title }}</p>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'index.html' %}
+{% block content %}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <img src="{{ user.profile.avatar.url }}" alt="" width="300">
+            <h1>{{ user.username }}</h1>
+            <p>{{ user.first_name }}</p>
+            <p>{{ user.last_name }}</p>
+            <p>{{ user.email }}</p>
+            <p>{{ user.profile.bio }} </p>
+            <p>{{ user.data_joined }}</p>
+            <a class="nav-link active" aria-current="page" href="/logout/">Logout</a>
+        </div>
+    </div>
+</div>
+
+{% for post in user.posts.all %}
+
+    <section class="card" style="max-width: 320px">
+        <img src="/media/{{ post.photo }}" class="card-img-top" alt="...">
+        <div class="card-body">
+            <h4 class="card-title">{{ post.title }} {{ post.rate }}</h4>
+            <p class="card-text">{{ post.created_at }}</p>
+            {% for hashtag in post.hashtags.all %}
+                <a href="#">
+                    <span class="btn btn-secondary">#{{ hashtag.title }} </span>
+                </a>
+            {% endfor %}
+            <a href="/post/{{ post.id }}/" class="btn btn-primary">Перейти</a>
+        </div>
+    </section>
+    
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'index.html'  %}
+
+{% block content %}
+<h1>Post list</h1>
+
+{% for hashtag in hashtags %}
+    <a href="?hashtag={{ hashtag.id }}">
+        <span class="btn btn-secondary">#{{hashtag.title }}</span>
+    </a>
+{% endfor %}
+
+
+<h1>Search</h1>
+<p>
+    <a href="?sort=created_at">Sort by created_at</a>
+    <a href="?sort=-created_at">Sort by created at desc</a>
+    <a href="?sort=rate">Sort by rate</a>
+    <a href="?sort=-rate">Sort by rate desc</a>
+</p>
+
+<form action="" method="get">
+    <input type="text" name="search" value="{{ request.GET.search }}">
+    <input type="submit" value="Search">
+</form>
+
+{% for post in posts %}
+    <section class="card" style="max-width: 320px">
+        <img src="/media/{{ post.photo }}" class="card-img-top" alt="...">
+        <div class="card-body">
+            <h4 class="card-title">{{ post.title }} {{ post.rate }}</h4>
+            <p class="card-text">{{ post.created_at }}</p>
+            {% for hashtag in post.hashtags.all %}
+                <a href="#">
+                    <span class="btn btn-secondary">#{{ hashtag.title }} </span>
+                </a>
+            {% endfor %}
+            <a href="/post/{{ post.id }}/" class="btn btn-primary">Перейти</a>
+        </div>
+    </section>
+{% endfor %}
+
+<div style="margin-top: auto;">
+    {% for page in pages %}
+        <a href="?page={{ page }}" method="GET">
+            <h1>{{ page }}</h1>
+        </a>
+    {% endfor %}
+</div>
+
+{% endblock %}
